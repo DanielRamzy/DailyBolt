@@ -1,8 +1,37 @@
 # Dailybolt
 
-A habit, task and notes app with a game-like streak layer, plus an always-on-top dot on the edge of your screen for quick access. (Formerly *BoldList*.)
+A habit, task and notes app for Windows that plays like a small 16-bit RPG of your day. An always-on-top dot on the edge of your screen opens your to-do list in one click. The full app adds streaks, XP and levels, trophies, a focus timer and stats.
 
-`dist\Dailybolt.exe` is the whole app: one ~600 KB file. It needs nothing to install because it runs on the .NET Framework 4.8 that ships with Windows 10 and 11.
+![The Today page: the day's tasks, habits and a pixel sky that tracks your progress](docs/screenshots/today.png)
+
+## Download and run
+
+1. Download **Dailybolt.exe** from the [latest release](https://github.com/DanielRamzy/DailyBolt/releases/latest).
+2. Run it. There's nothing to install: the whole app is one file of about 570 KB.
+3. Windows may show **"Windows protected your PC"** because the app isn't code-signed. Click **More info**, then **Run anyway**.
+
+It needs Windows 10 or 11 (it runs on the .NET Framework 4.8 that comes with Windows). Your data stays on your PC, in `%APPDATA%\Dailybolt`.
+
+## Features
+
+- **The dot:** always on top, snaps to any screen edge, and opens your task list with one click. `Ctrl+Alt+B` toggles it from anywhere.
+- **Today:** the day's tasks and habits, a weekly chart, daily bounties, and Volt, who tells you what's next.
+- **Streaks:** habits on a daily, weekday or times-a-week schedule, with streak freezes, milestones and a history heatmap.
+- **Tasks:** due dates, priority, tags and quick-add (`Buy milk #home !! @fri`).
+- **Notes:** pinned notes with simple markdown and clickable checkboxes.
+- **The game layer:** XP for everything you finish, levels and ranks, combos, daily bounties and 22 trophies.
+- **Focus:** a Pomodoro timer you can tie to a task; focused minutes earn XP.
+- **Stats:** weekly and monthly charts, a one-line mood journal, a weekly review and a "don't break the chain" view.
+- **Quick capture:** `Ctrl+Alt+Space` anywhere adds a task, a note or a habit check-in.
+- **Your data:** daily backups, plus JSON and CSV export and import.
+
+| Focus | Stats |
+|---|---|
+| ![The Focus page with a running timer](docs/screenshots/focus.png) | ![The Stats page with weekly totals and a chart](docs/screenshots/stats.png) |
+
+| Tasks | The dot's list |
+|---|---|
+| ![The Tasks page with a task's details open](docs/screenshots/tasks.png) | <img src="docs/screenshots/dot-list.png" width="300" alt="The list that opens from the dot"> |
 
 ## Using it
 
@@ -141,7 +170,7 @@ The dot's list, with room to plan. It's the same list everywhere: a change in th
 - **Start with Windows:** adds a per-user Run entry, so no admin rights are needed.
 - **Quit Dailybolt.**
 
-Your tasks, settings, dot position and any running timer are saved to `%APPDATA%\Dailybolt\dailybolt.dat`. On first launch after the rename, your BoldList data (`%APPDATA%\BoldList\boldlist.dat`) is copied across automatically. The old files are left in place as a backup. Saves are atomic and the previous version is kept as `dailybolt.dat.bak`. A timer keeps counting while the app is closed. If it finished in the meantime, you get the alarm on the next launch.
+Your tasks, settings, dot position and any running timer are saved to `%APPDATA%\Dailybolt\dailybolt.dat`. Saves are atomic and the previous version is kept as `dailybolt.dat.bak`. A timer keeps counting while the app is closed. If it finished in the meantime, you get the alarm on the next launch.
 
 ## Build
 
