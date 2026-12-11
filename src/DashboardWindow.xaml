@@ -1,0 +1,160 @@
+<Window x:Class="Dailybolt.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Dailybolt"
+        Title="Dailybolt" Width="1260" Height="820" MinWidth="980" MinHeight="660"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource B.App}"
+        FontFamily="{DynamicResource Body}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource B.Text}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
+    <!-- Our own title strip; Windows still handles move, resize, snap and double-click maximise. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="33" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Border x:Name="Frame" BorderBrush="{DynamicResource B.N0}" BorderThickness="1">
+        <Grid>
+            <!-- The ground: near-black with a 12 px dot grid in the window colour. -->
+            <Grid.Background>
+                <DrawingBrush TileMode="Tile" Viewport="0,0,12,12" ViewportUnits="Absolute" Viewbox="0,0,12,12" ViewboxUnits="Absolute" Stretch="None">
+                    <DrawingBrush.Drawing>
+                        <DrawingGroup>
+                            <GeometryDrawing Brush="{DynamicResource B.N0}"><GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,12,12"/></GeometryDrawing.Geometry></GeometryDrawing>
+                            <GeometryDrawing Brush="{DynamicResource B.Deep}"><GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,3,3"/></GeometryDrawing.Geometry></GeometryDrawing>
+                        </DrawingGroup>
+                    </DrawingBrush.Drawing>
+                </DrawingBrush>
+            </Grid.Background>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="33"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <!-- Title strip (drags the window). -->
+            <StackPanel Orientation="Horizontal" Margin="24,0,0,0" VerticalAlignment="Center">
+                <Image Source="{x:Static local:Sprites.Bolt}" Width="12" Height="14" RenderOptions.BitmapScalingMode="NearestNeighbor" Margin="0,0,8,0"/>
+                <TextBlock Text="DAILYBOLT" FontFamily="{StaticResource Display}" FontSize="20" FontWeight="Normal" Foreground="{DynamicResource B.Muted}"
+                           VerticalAlignment="Center" Margin="0,0,0,2"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button x:Name="MinBtn" Style="{StaticResource WinButton}" Content="&#xE921;" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Minimise"/>
+                <Button x:Name="MaxBtn" Style="{StaticResource WinButton}" Content="&#xE922;" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Maximise"/>
+                <Button x:Name="CloseBtn" Style="{StaticResource WinButton}" Content="&#xE8BB;" Background="{StaticResource Ruby2}"
+                        WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Close (the dot keeps running)"/>
+            </StackPanel>
+
+            <Grid Grid.Row="1" Margin="21,6,21,21">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="279"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="21"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Level window: level and rank, the XP bar, best streak, freezes. -->
+                    <local:PixelFrame x:Name="PlayerCard" Style="{StaticResource Card}" Padding="17,12,17,14">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                                    <TextBlock Text="LV" FontFamily="{StaticResource Display}" FontSize="30" FontWeight="Normal" Foreground="{StaticResource Gold4}"
+                                               VerticalAlignment="Bottom" Margin="0,0,5,5" Effect="{StaticResource Hard}"/>
+                                    <TextBlock x:Name="LevelText" Text="1" FontFamily="{StaticResource Display}" FontSize="64" FontWeight="Normal"
+                                               Foreground="{StaticResource White0}" Margin="0,-10,0,-6" Effect="{StaticResource Hard}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="RankText" Text="NOVICE" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6"
+                                           FontFamily="{StaticResource Display}" FontSize="22" Foreground="{StaticResource White1}"/>
+                            </Grid>
+                            <!-- Segmented gold bar: bands of the gold ramp, a tick every tenth. -->
+                            <Grid Height="27" Margin="0,9,0,0">
+                                <local:PixelFrame Steps="0" Outline="{StaticResource White1}" Line="{DynamicResource B.N0}" Fill="{DynamicResource B.Surface}"/>
+                                <Grid Margin="6" ClipToBounds="True">
+                                    <Border x:Name="XpFill" HorizontalAlignment="Left" Width="0">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,15" MappingMode="Absolute">
+                                                <GradientStop Color="#FFFBD0" Offset="0"/><GradientStop Color="#FFFBD0" Offset="0.2"/>
+                                                <GradientStop Color="#FFE680" Offset="0.2"/><GradientStop Color="#FFE680" Offset="0.4"/>
+                                                <GradientStop Color="#FFC020" Offset="0.4"/><GradientStop Color="#FFC020" Offset="0.8"/>
+                                                <GradientStop Color="#D89000" Offset="0.8"/><GradientStop Color="#D89000" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <UniformGrid Columns="10" IsHitTestVisible="False">
+                                        <Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/><Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/>
+                                        <Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/><Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/>
+                                        <Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/><Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/>
+                                        <Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/><Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/>
+                                        <Border BorderBrush="#8C0A0B0E" BorderThickness="0,0,3,0"/>
+                                    </UniformGrid>
+                                </Grid>
+                            </Grid>
+                            <Grid Margin="0,6,0,0">
+                                <TextBlock x:Name="XpText" Text="0 / 100 XP" FontFamily="{StaticResource Display}" FontSize="20" Foreground="{StaticResource White1}"/>
+                                <TextBlock x:Name="XpLeft" Text="100 TO GO" FontFamily="{StaticResource Display}" FontSize="20" Foreground="{StaticResource White1}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,9,0,0">
+                                <StackPanel Orientation="Horizontal" ToolTip="Best current streak">
+                                    <Image x:Name="StreakFlame" Source="{x:Static local:Sprites.Flame}" Width="24" Height="32" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                    <TextBlock x:Name="StreakText" Text="0" FontFamily="{StaticResource Display}" FontSize="42" FontWeight="Normal"
+                                               Foreground="{StaticResource Fire4}" Margin="8,-6,0,-6" VerticalAlignment="Center" Effect="{StaticResource Hard}"/>
+                                </StackPanel>
+                                <StackPanel x:Name="Gems" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" ToolTip="Streak freezes"/>
+                                <TextBlock x:Name="FreezeText" Visibility="Collapsed"/>
+                            </Grid>
+                            <Grid Margin="0,4,0,0">
+                                <TextBlock Text="DAY STREAK" FontFamily="{StaticResource Display}" FontSize="17" FontWeight="Normal" Foreground="{StaticResource White1}"/>
+                                <TextBlock Text="FREEZES" FontFamily="{StaticResource Display}" FontSize="17" FontWeight="Normal" Foreground="{StaticResource White1}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </StackPanel>
+                    </local:PixelFrame>
+
+                    <!-- Menu window. -->
+                    <local:PixelFrame x:Name="MenuCard" Grid.Row="2" Style="{StaticResource Card}" Padding="12,12,12,12">
+                        <DockPanel LastChildFill="False">
+                            <StackPanel x:Name="Nav" DockPanel.Dock="Top" KeyboardNavigation.DirectionalNavigation="Cycle">
+                                <RadioButton x:Name="NavToday" Style="{StaticResource NavItem}" Content="TODAY" ToolTip="Ctrl+1"/>
+                                <RadioButton x:Name="NavStreaks" Style="{StaticResource NavItem}" Content="STREAKS" ToolTip="Ctrl+2"/>
+                                <RadioButton x:Name="NavTasks" Style="{StaticResource NavItem}" Content="TASKS" ToolTip="Ctrl+3"/>
+                                <RadioButton x:Name="NavNotes" Style="{StaticResource NavItem}" Content="NOTES" ToolTip="Ctrl+4"/>
+                                <RadioButton x:Name="NavFocus" Style="{StaticResource NavItem}" Content="FOCUS" ToolTip="Ctrl+5"/>
+                                <RadioButton x:Name="NavStats" Style="{StaticResource NavItem}" Content="STATS" ToolTip="Ctrl+6"/>
+                                <RadioButton x:Name="NavTrophies" Style="{StaticResource NavItem}" Content="TROPHIES" ToolTip="Ctrl+7"/>
+                                <RadioButton x:Name="NavSettings" Style="{StaticResource NavItem}" Content="SETTINGS" ToolTip="Ctrl+8"/>
+                            </StackPanel>
+                            <!-- Today's bounties (daily quests) and the weekly challenge; click for the Trophies page. -->
+                            <StackPanel x:Name="BountyBox" DockPanel.Dock="Bottom" Margin="9,6,6,0" Background="Transparent" Cursor="Hand"
+                                        ToolTip="Daily bounties pay XP. Open Trophies for more.">
+                                <Grid Margin="0,0,0,4">
+                                    <TextBlock Text="BOUNTIES" FontFamily="{StaticResource Display}" FontSize="20" Foreground="{StaticResource Gold4}"/>
+                                    <TextBlock x:Name="BountyCount" FontFamily="{StaticResource Display}" FontSize="20" Foreground="{StaticResource White1}" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <StackPanel x:Name="BountyRows"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </local:PixelFrame>
+                </Grid>
+
+                <!-- Pages -->
+                <Grid x:Name="PageHost" Grid.Column="2"/>
+            </Grid>
+
+            <!-- Celebrations float above everything and never block clicks. -->
+            <Canvas x:Name="Fx" local:TextShade.Off="True" Grid.RowSpan="2" IsHitTestVisible="False" ClipToBounds="True"/>
+            <Grid x:Name="BannerHost" local:TextShade.Off="True" Grid.RowSpan="2" IsHitTestVisible="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="300,90,0,0"/>
+            <!-- Old-TV lines (Settings): one dark line every third pixel. -->
+            <Rectangle x:Name="Crt" Grid.RowSpan="2" IsHitTestVisible="False" Visibility="Collapsed">
+                <Rectangle.Fill>
+                    <DrawingBrush TileMode="Tile" Viewport="0,0,3,3" ViewportUnits="Absolute" Viewbox="0,0,3,3" ViewboxUnits="Absolute" Stretch="None">
+                        <DrawingBrush.Drawing>
+                            <GeometryDrawing Brush="#2E000000"><GeometryDrawing.Geometry><RectangleGeometry Rect="0,2,3,1"/></GeometryDrawing.Geometry></GeometryDrawing>
+                        </DrawingBrush.Drawing>
+                    </DrawingBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,218 @@
+<Window x:Class="Dailybolt.PanelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Dailybolt"
+        Title="Dailybolt" WindowStyle="None" AllowsTransparency="True" Background="{x:Null}"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
+        Width="348" Height="600" FontFamily="{DynamicResource Body}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource B.Text}"
+        TextOptions.TextRenderingMode="Grayscale" UseLayoutRounding="True">
+    <Grid x:Name="Root">
+        <Grid x:Name="Host" Margin="20">
+            <Grid x:Name="Card" VerticalAlignment="Top" Opacity="0">
+                <!-- A 16-bit window: outline, white line, bevelled slate fill, hard drop shadow. -->
+                <local:PixelFrame x:Name="CardBg" Style="{StaticResource Card}" IsHitTestVisible="False"/>
+
+                <Grid x:Name="Body" Margin="9">
+                    <Grid x:Name="Main">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Header -->
+                        <Grid Margin="12,8,4,10">
+                            <StackPanel>
+                                <!-- The logo opens the full Dailybolt app. -->
+                                <Button x:Name="LogoBtn" Style="{StaticResource ChipButton}" Background="Transparent" Tag="{DynamicResource B.Hover}"
+                                        HorizontalAlignment="Left" HorizontalContentAlignment="Left" Height="36" Padding="6,0,10,0" Margin="-6,-3,0,-2"
+                                        ToolTip="Open Dailybolt (Ctrl+Alt+O)">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="{x:Static local:Sprites.Bolt}" Width="24" Height="28" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                        <TextBlock Text="DAILYBOLT" FontFamily="{StaticResource Display}" FontSize="29" FontWeight="Normal" Foreground="{StaticResource Gold4}"
+                                                   Margin="8,0,0,2" VerticalAlignment="Center"/>
+                                        <local:PixelGlyph Glyph="open" FontSize="13" Foreground="{DynamicResource B.Muted}" Margin="8,2,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <TextBlock x:Name="Subtitle" FontSize="13" FontWeight="Normal" Foreground="{StaticResource White1}" Margin="0,3,0,0"/>
+                                <Grid Height="15" Margin="0,7,6,0">
+                                    <local:PixelFrame Steps="0" Outline="{DynamicResource B.N0}" Fill="{DynamicResource B.Surface}"/>
+                                    <Border x:Name="Progress" Margin="3" RenderTransformOrigin="0,0.5">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,9" MappingMode="Absolute">
+                                                <GradientStop Color="#FFE680" Offset="0"/><GradientStop Color="#FFE680" Offset="0.34"/>
+                                                <GradientStop Color="#FFC020" Offset="0.34"/><GradientStop Color="#FFC020" Offset="0.67"/>
+                                                <GradientStop Color="#D89000" Offset="0.67"/><GradientStop Color="#D89000" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Border.RenderTransform><ScaleTransform x:Name="ProgressScale" ScaleX="0"/></Border.RenderTransform>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                            <Button x:Name="MenuBtn" Style="{StaticResource IconButton}" Content="&#xE712;" FontSize="16"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="More"/>
+                        </Grid>
+
+                        <!-- Running timer -->
+                        <Border x:Name="TimerBar" Grid.Row="1" Margin="9,0,9,8" Background="{DynamicResource B.Surface}" BorderBrush="{DynamicResource B.N0}"
+                                BorderThickness="3" Visibility="Collapsed">
+                            <Grid Margin="14,9,8,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock x:Name="TimerTask" FontSize="11.5" Foreground="{DynamicResource B.Muted}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="TimerClock" FontFamily="{StaticResource Display}" FontSize="44" FontWeight="Normal" Foreground="{StaticResource Gold4}" Margin="0,-6,0,-4"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="PlusBtn" Style="{StaticResource IconButton}" Width="38" FontFamily="{StaticResource Display}"
+                                            FontSize="19" Content="+1M" ToolTip="Add a minute"/>
+                                    <Button x:Name="PauseBtn" Style="{StaticResource IconButton}" Width="32" Height="32" Content="&#xE769;" ToolTip="Pause"/>
+                                    <Button x:Name="StopBtn" Style="{StaticResource IconButton}" Width="32" Height="32" Content="&#xE71A;" ToolTip="Stop timer"/>
+                                </StackPanel>
+                                <Grid Grid.Row="1" Grid.ColumnSpan="2" Height="4" Margin="0,8,6,0">
+                                    <Border Background="{DynamicResource B.N0}"/>
+                                    <Border Background="{StaticResource Gold4}" RenderTransformOrigin="0,0.5">
+                                        <Border.RenderTransform><ScaleTransform x:Name="TimerFillScale"/></Border.RenderTransform>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <!-- Time's up -->
+                        <Border x:Name="AlarmBar" Grid.Row="2" Margin="9,0,9,8" Background="{StaticResource Gold4}" BorderBrush="{DynamicResource B.N0}"
+                                BorderThickness="3" Visibility="Collapsed">
+                            <StackPanel Margin="14,12,12,12">
+                                <StackPanel Orientation="Horizontal">
+                                    <local:PixelGlyph Glyph="bell" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource Gold1}" Margin="0,1,8,0"/>
+                                    <TextBlock Text="TIME'S UP!" FontFamily="{StaticResource Display}" FontSize="28" FontWeight="Normal" Foreground="{StaticResource Gold1}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="AlarmTask" Foreground="{DynamicResource B.AccentFg}" Opacity="0.85" Margin="0,2,0,10"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="AlarmDoneBtn" Style="{StaticResource OnAccentButton}" Content="Mark done" Margin="0,0,6,0"/>
+                                    <Button x:Name="AlarmSnoozeBtn" Style="{StaticResource OnAccentButton}" Content="+5 min" Margin="0,0,6,0"/>
+                                    <Button x:Name="AlarmDismissBtn" Style="{StaticResource OnAccentButton}" Content="Dismiss"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Tasks -->
+                        <ScrollViewer x:Name="ListScroll" Grid.Row="3" Style="{StaticResource ThinScroll}">
+                            <StackPanel x:Name="ListHost" Margin="0,0,0,2"/>
+                        </ScrollViewer>
+                        <StackPanel x:Name="EmptyState" Grid.Row="3" Margin="18,6,18,6" Visibility="Collapsed">
+                            <TextBlock Text="ALL CLEAR!" FontFamily="{StaticResource Display}" FontSize="28" FontWeight="Normal" Foreground="{StaticResource Gold4}"/>
+                            <TextBlock Text="Add your first task with the + below." FontSize="12" Foreground="{DynamicResource B.Muted}" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <!-- Add -->
+                        <Grid Grid.Row="4" Margin="12,6,12,12" Height="38">
+                            <Button x:Name="AddBtn" Style="{StaticResource ChipButton}" Background="Transparent" Tag="{DynamicResource B.Hover}"
+                                    HorizontalAlignment="Left" HorizontalContentAlignment="Left" Height="38" Padding="6,0,12,0" ToolTip="Add a task (Ctrl+N)">
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid Width="26" Height="26">
+                                        <local:PixelFrame Steps="1" Outline="{StaticResource Leaf1}" Fill="{StaticResource Leaf4}" Light="{StaticResource Leaf5}" Shade="{StaticResource Leaf3}"/>
+                                        <Image Source="{x:Static local:Sprites.Plus}" Width="14" Height="14" RenderOptions.BitmapScalingMode="NearestNeighbor"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                            <Image.RenderTransform><RotateTransform x:Name="PlusRotate"/></Image.RenderTransform>
+                                        </Image>
+                                    </Grid>
+                                    <TextBlock Text="NEW QUEST" Margin="10,0,0,2" VerticalAlignment="Center" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Normal"
+                                               Foreground="{DynamicResource B.Text}"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock x:Name="Hint" Text="Double-click a task&#x0a;for a timer" FontSize="11" FontWeight="Normal" Foreground="{DynamicResource B.Muted}" TextAlignment="Right"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0" IsHitTestVisible="False"/>
+                            <Border x:Name="AddBox" Background="{DynamicResource B.Surface}" BorderBrush="{StaticResource Gold4}"
+                                    BorderThickness="3" Visibility="Collapsed" RenderTransformOrigin="0,0.5">
+                                <Border.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform x:Name="AddBoxScale"/>
+                                        <TranslateTransform x:Name="AddBoxShake"/>
+                                    </TransformGroup>
+                                </Border.RenderTransform>
+                                <Grid Margin="11,0,4,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Image Source="{x:Static local:Sprites.Plus}" Width="14" Height="14" RenderOptions.BitmapScalingMode="NearestNeighbor" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="AddPlaceholder" Grid.Column="1" Margin="9,0,4,0" Text="What needs doing?" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource B.Muted}" IsHitTestVisible="False" FontSize="13.5"/>
+                                    <TextBox x:Name="AddInput" Grid.Column="1" Margin="8,0,4,0" Style="{StaticResource Field}" MaxLength="300"/>
+                                    <Button x:Name="AddCommitBtn" Grid.Column="2" Style="{StaticResource IconButton}" Width="28" Height="28"
+                                            Content="&#xE73E;" ToolTip="Add (Enter)"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+
+                    <Border x:Name="Dim" Background="{DynamicResource B.Dim}" Opacity="0" Visibility="Collapsed"/>
+
+                    <!-- Timer picker (bottom sheet) -->
+                    <Border x:Name="TimerSheet" VerticalAlignment="Bottom" Background="{DynamicResource B.Card}"
+                            BorderBrush="{StaticResource White0}" BorderThickness="0,3,0,0" Visibility="Collapsed">
+                        <Border.RenderTransform><TranslateTransform x:Name="TimerSheetShift"/></Border.RenderTransform>
+                        <StackPanel Margin="16,14,16,16">
+                            <Grid>
+                                <StackPanel Margin="0,0,34,0">
+                                    <TextBlock Text="SET A TIMER" Style="{StaticResource CardTitle}" Effect="{x:Null}"/>
+                                    <TextBlock x:Name="TimerSheetTask" FontSize="12" Foreground="{DynamicResource B.Muted}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                                </StackPanel>
+                                <Button x:Name="TimerSheetClose" Style="{StaticResource IconButton}" Content="&#xE8BB;" FontSize="11"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Close (Esc)"/>
+                            </Grid>
+                            <UniformGrid x:Name="Presets" Columns="3" Margin="-3,12,-3,0"/>
+                            <TextBlock Text="Custom" Style="{StaticResource SectionLabel}"/>
+                            <Grid>
+                                <StackPanel x:Name="CustomHost" Orientation="Horizontal" HorizontalAlignment="Left"/>
+                                <Button x:Name="StartCustomBtn" Style="{StaticResource PillButton}" Content="Start" HorizontalAlignment="Right"
+                                        VerticalAlignment="Center" Width="70" Height="38" Margin="0,0,0,14"/>
+                            </Grid>
+                            <TextBlock x:Name="ReplaceNote" Text="Starting this replaces the timer that's running now." FontSize="11"
+                                       Foreground="{DynamicResource B.Muted}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Completed tasks (slides in from the right) -->
+                    <Grid x:Name="DoneSheet" Background="{DynamicResource B.Card}" Visibility="Collapsed">
+                        <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Margin="10,12,12,6">
+                            <Button x:Name="DoneBack" Style="{StaticResource IconButton}" Content="&#xE72B;" HorizontalAlignment="Left" ToolTip="Back (Esc)"/>
+                            <StackPanel Margin="38,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="COMPLETED" Style="{StaticResource CardTitle}" Effect="{x:Null}"/>
+                                <TextBlock x:Name="DoneCount" FontSize="11.5" Foreground="{DynamicResource B.Muted}"/>
+                            </StackPanel>
+                        </Grid>
+                        <ScrollViewer x:Name="DoneScroll" Grid.Row="1" Style="{StaticResource ThinScroll}">
+                            <StackPanel x:Name="DoneHost" Margin="0,0,0,4"/>
+                        </ScrollViewer>
+                        <StackPanel x:Name="DoneEmpty" Grid.Row="1" Margin="20,10,20,10" Visibility="Collapsed">
+                            <TextBlock Text="Nothing here yet." FontSize="15"/>
+                            <TextBlock Text="Tasks you check off land here. Bring any of them back with ↺." FontSize="12"
+                                       Foreground="{DynamicResource B.Muted}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="DeleteAllDoneBtn" Grid.Row="2" Style="{StaticResource DangerButton}" Content="Delete all completed"
+                                Margin="14,6,14,14"/>
+                    </Grid>
+
+                </Grid>
+
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

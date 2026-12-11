@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Builds with the MSBuild that ships inside Windows (.NET Framework 4.8); no SDK needed. Use build.ps1. -->
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Dailybolt</RootNamespace>
+    <AssemblyName>Dailybolt</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <WarningLevel>4</WarningLevel>
+    <OutputPath>..\build\app\</OutputPath>
+    <BaseIntermediateOutputPath>..\build\obj\</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>..\build\obj\</IntermediateOutputPath>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Dailybolt.ico</ApplicationIcon>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <!-- Only loaded by the self-test screen capture, never during normal use. -->
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+    <Page Include="Theme.xaml" />
+    <Page Include="DotWindow.xaml" />
+    <Compile Include="DotWindow.xaml.cs"><DependentUpon>DotWindow.xaml</DependentUpon></Compile>
+    <Page Include="PanelWindow.xaml" />
+    <Compile Include="PanelWindow.xaml.cs"><DependentUpon>PanelWindow.xaml</DependentUpon></Compile>
+    <Page Include="TaskRow.xaml" />
+    <Compile Include="TaskRow.xaml.cs"><DependentUpon>TaskRow.xaml</DependentUpon></Compile>
+    <Page Include="DashboardWindow.xaml" />
+    <Compile Include="DashboardWindow.xaml.cs"><DependentUpon>DashboardWindow.xaml</DependentUpon></Compile>
+    <Page Include="TodayPage.xaml" />
+    <Compile Include="TodayPage.xaml.cs"><DependentUpon>TodayPage.xaml</DependentUpon></Compile>
+    <Page Include="StreaksPage.xaml" />
+    <Compile Include="StreaksPage.xaml.cs"><DependentUpon>StreaksPage.xaml</DependentUpon></Compile>
+    <Page Include="TasksPage.xaml" />
+    <Page Include="NotesPage.xaml" />
+    <Compile Include="TasksPage.xaml.cs"><DependentUpon>TasksPage.xaml</DependentUpon></Compile>
+    <Compile Include="MiniCalendar.cs" />
+    <Compile Include="HabitLook.cs" />
+    <Compile Include="HabitRow.cs" />
+    <Compile Include="Heatmap.cs" />
+    <Compile Include="Toaster.cs" />
+    <Compile Include="Controller.cs" />
+    <Compile Include="TaskRowList.cs" />
+    <Compile Include="ThemeManager.cs" />
+    <Compile Include="Pixel.cs" />
+    <Compile Include="Sfx.cs" />
+    <Compile Include="SkyScene.cs" />
+    <Resource Include="Fonts\Jersey10-Regular.ttf" />
+    <Resource Include="Fonts\DotGothic16-Regular.ttf" />
+    <Compile Include="Anim.cs" />
+    <Compile Include="Alarm.cs" />
+    <Compile Include="MiniMenu.cs" />
+    <Compile Include="Stepper.cs" />
+    <Compile Include="Native.cs" />
+    <Compile Include="SelfTest.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="Core\Models.cs" />
+    <Compile Include="Core\TodoStore.cs" />
+    <Compile Include="Core\CountdownTimer.cs" />
+    <Compile Include="Core\TimeFormat.cs" />
+    <Compile Include="Core\Geometry.cs" />
+    <Compile Include="Core\Palette.cs" />
+    <Compile Include="Core\Storage.cs" />
+    <Compile Include="Core\Days.cs" />
+    <Compile Include="Core\Habits.cs" />
+    <Compile Include="Core\TaskQuery.cs" />
+    <Compile Include="Core\Notes.cs" />
+    <Compile Include="Core\Game.cs" />
+    <Compile Include="TrophiesPage.cs" />
+    <Compile Include="Core\Extras.cs" />
+    <Compile Include="Core\Transfer.cs" />
+    <Compile Include="PageKit.cs" />
+    <Compile Include="FocusPage.cs" />
+    <Compile Include="StatsPage.cs" />
+    <Compile Include="CaptureWindow.cs" />
+    <Compile Include="NotesPage.xaml.cs"><DependentUpon>NotesPage.xaml</DependentUpon></Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

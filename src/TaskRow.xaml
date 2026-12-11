@@ -1,0 +1,84 @@
+<UserControl x:Class="Dailybolt.TaskRow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Dailybolt">
+    <Grid x:Name="Root" Margin="8,1" Background="Transparent">
+        <Grid.LayoutTransform><ScaleTransform x:Name="RowGrow"/></Grid.LayoutTransform>
+        <Grid.RenderTransform><TranslateTransform x:Name="RowShift"/></Grid.RenderTransform>
+
+        <Border x:Name="TimerGlow" Background="{DynamicResource B.AccentSoft}" Opacity="0"/>
+        <Border x:Name="HoverBg" Background="{DynamicResource B.Hover}" Opacity="0"/>
+        <Border x:Name="SelRing" Background="{DynamicResource B.Hover}" BorderBrush="{DynamicResource B.Accent}"
+                BorderThickness="3" Opacity="0" Visibility="Collapsed"/>
+
+        <Grid Margin="8,7,4,7">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- The quest check box (a PixelCheck is added here in code). -->
+            <Grid x:Name="Check" Width="30" Height="30" Margin="0,0,0,0" VerticalAlignment="Top" Background="Transparent"
+                  Cursor="Hand" ToolTip="Mark done"/>
+
+            <TextBlock x:Name="Label" Grid.Column="1" Margin="10,2,6,0" TextWrapping="Wrap" FontSize="15"
+                       Foreground="{DynamicResource B.Text}" VerticalAlignment="Top" FontFamily="{DynamicResource Body}" FontWeight="Bold"/>
+            <TextBox x:Name="Editor" Grid.Column="1" Margin="6,-1,4,-1" Padding="4,2" Visibility="Collapsed"
+                     Style="{StaticResource Field}" Background="{DynamicResource B.Surface}"/>
+
+            <!-- Under the title: the notes arrow (with a one-line preview), then due date and tags. -->
+            <WrapPanel x:Name="MetaRow" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="8,1,6,0">
+                <Grid x:Name="NotesToggle" Background="Transparent" Cursor="Hand" ToolTip="Details and notes">
+                    <StackPanel Orientation="Horizontal" Margin="2,1,6,1">
+                        <Image x:Name="Chevron" Source="{x:Static local:Sprites.Down}" Width="10" Height="6" VerticalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="NearestNeighbor" RenderTransformOrigin="0.5,0.5">
+                            <Image.RenderTransform><RotateTransform x:Name="ChevronTurn"/></Image.RenderTransform>
+                        </Image>
+                        <TextBlock x:Name="NotesPreview" FontSize="11.5" Foreground="{DynamicResource B.Muted}" Margin="6,0,0,0"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="210"/>
+                    </StackPanel>
+                </Grid>
+                <StackPanel x:Name="DueChip" Orientation="Horizontal" Margin="2,1,10,1" Visibility="Collapsed" VerticalAlignment="Center">
+                    <local:PixelGlyph x:Name="DueGlyph" Glyph="cal" FontSize="11" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBlock x:Name="DueText" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel x:Name="TagHost" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,1,0,1"/>
+            </WrapPanel>
+            <Grid x:Name="NotesArea" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Margin="8,4,2,2" Visibility="Collapsed">
+                <TextBox x:Name="NotesBox" Style="{StaticResource Field}" Background="{DynamicResource B.Surface}" FontSize="12.5"
+                         AcceptsReturn="True" AcceptsTab="False" TextWrapping="Wrap" MinHeight="52" MaxHeight="150"
+                         VerticalContentAlignment="Top" Padding="9,7" MaxLength="4000"/>
+                <TextBlock x:Name="NotesPlaceholder" Text="Add details or notes…" FontSize="12.5" Margin="11,8,0,0"
+                           Foreground="{DynamicResource B.Muted}" IsHitTestVisible="False" VerticalAlignment="Top"/>
+            </Grid>
+
+            <!-- Live countdown on the task that owns the running timer. -->
+            <Border x:Name="Badge" Grid.Column="2" Margin="2,0,2,0" Padding="7,2" VerticalAlignment="Top"
+                    Background="{DynamicResource B.Accent}" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal">
+                    <local:PixelGlyph Glyph="timer" FontSize="11" VerticalAlignment="Center" Foreground="{DynamicResource B.AccentFg}" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="BadgeText" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource B.AccentFg}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Shown on hover over the end of the text, so the label keeps the full width. -->
+            <StackPanel x:Name="Actions" Grid.Column="1" Grid.ColumnSpan="3" HorizontalAlignment="Right" Orientation="Horizontal" Opacity="0"
+                        Margin="0,-2,0,-2" VerticalAlignment="Top" Background="{DynamicResource B.Hover}">
+                <Button x:Name="NotesBtn" Style="{StaticResource IconButton}" Width="26" Height="26" ToolTip="Notes">
+                    <Image Source="{x:Static local:Sprites.Down}" Width="10" Height="6" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                </Button>
+                <Button x:Name="TimerBtn" Style="{StaticResource IconButton}" Width="26" Height="26" FontSize="12"
+                        Content="&#xE916;" ToolTip="Timer (or double-click the task)"/>
+                <Button x:Name="DeleteBtn" Style="{StaticResource IconButton}" Width="26" Height="26" FontSize="12"
+                        Content="&#xE74D;" ToolTip="Delete"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

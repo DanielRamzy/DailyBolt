@@ -1,0 +1,49 @@
+<Window x:Class="Dailybolt.DotWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Dailybolt"
+        Title="Dailybolt" WindowStyle="None" AllowsTransparency="True" Background="{x:Null}"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
+        Width="80" Height="80" FontFamily="{DynamicResource Display}" TextOptions.TextRenderingMode="Aliased">
+    <Grid x:Name="Root" RenderTransformOrigin="0.5,0.5" Opacity="0">
+        <Grid.RenderTransform><ScaleTransform x:Name="RootScale" ScaleX="0.2" ScaleY="0.2"/></Grid.RenderTransform>
+
+        <!-- Expanding ring used by the alarm pulse. -->
+        <Ellipse x:Name="Ripple" Width="44" Height="44" Fill="{DynamicResource B.Brand}" Opacity="0"
+                 RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+            <Ellipse.RenderTransform><ScaleTransform x:Name="RippleScale"/></Ellipse.RenderTransform>
+        </Ellipse>
+
+        <Grid x:Name="Dot" Width="44" Height="44" RenderTransformOrigin="0.5,0.5" Cursor="Hand">
+            <Grid.RenderTransform><ScaleTransform x:Name="DotScale"/></Grid.RenderTransform>
+            <!-- 16-bit coin: hard drop shadow, black outline, white rim, flat window colour, a pixel glint. -->
+            <!-- Each layer is a pixel circle (a small mask scaled up with hard edges): shade, outline, rim, body. -->
+            <Rectangle x:Name="ShadeLayer" Margin="3,3,-3,-3" Fill="#E0060608" IsHitTestVisible="False"/>
+            <Rectangle x:Name="OutlineLayer" Fill="{DynamicResource B.N0}"/>
+            <Rectangle x:Name="RimLayer" Fill="{StaticResource White0}" IsHitTestVisible="False"/>
+            <Rectangle x:Name="Body" Fill="{DynamicResource B.Brand}" IsHitTestVisible="False"/>
+            <Rectangle Width="5" Height="5" Fill="{StaticResource White0}" Opacity="0.55" HorizontalAlignment="Left" VerticalAlignment="Top"
+                       Margin="11,11,0,0" IsHitTestVisible="False"/>
+            <Ellipse x:Name="RingTrack" Margin="3" Stroke="{DynamicResource B.BrandFg}" StrokeThickness="2.5" Opacity="0" IsHitTestVisible="False"/>
+            <Path x:Name="Ring" StrokeThickness="3" Opacity="0"
+                  Stroke="{StaticResource Gold4}" StrokeDashArray="1.2 0.6" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" IsHitTestVisible="False"/>
+            <!-- The face slides onto the visible half when the dot is tucked into an edge. -->
+            <Grid x:Name="Face" IsHitTestVisible="False" local:TextShade.Off="True">
+                <Grid.RenderTransform><TranslateTransform x:Name="FaceShift"/></Grid.RenderTransform>
+                <TextBlock x:Name="Label" Foreground="{DynamicResource B.BrandFg}" FontSize="24" Margin="0,0,0,3"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform><ScaleTransform x:Name="LabelScale"/></TextBlock.RenderTransform>
+                </TextBlock>
+                <local:PixelGlyph x:Name="Glyph" Foreground="{DynamicResource B.BrandFg}" FontSize="14"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                    <local:PixelGlyph.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="GlyphScale"/>
+                            <RotateTransform x:Name="GlyphRotate"/>
+                        </TransformGroup>
+                    </local:PixelGlyph.RenderTransform>
+                </local:PixelGlyph>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
