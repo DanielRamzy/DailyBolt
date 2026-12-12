@@ -25,9 +25,9 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <local:PixelGlyph Glyph="search" FontSize="14" VerticalAlignment="Center" Foreground="{DynamicResource B.Muted}"/>
-                    <TextBlock x:Name="SearchPlaceholder" Grid.Column="1" Text="Search tasks (Ctrl+F)" Margin="10,0,0,0"
+                    <TextBlock x:Name="SearchPlaceholder" FontFamily="{DynamicResource Task}" Grid.Column="1" Text="Search tasks (Ctrl+F)" Margin="10,0,0,0"
                                VerticalAlignment="Center" Foreground="{DynamicResource B.Muted}" IsHitTestVisible="False"/>
-                    <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource Field}" Margin="9,0,0,0" MaxLength="100"/>
+                    <TextBox x:Name="SearchBox" FontFamily="{DynamicResource Task}" Grid.Column="1" Style="{StaticResource Field}" Margin="9,0,0,0" MaxLength="100"/>
                     <Button x:Name="SearchClear" Grid.Column="2" Style="{StaticResource IconButton}" Width="28" Height="28" FontSize="10"
                             Content="&#xE711;" ToolTip="Clear search (Esc)" Visibility="Collapsed"/>
                 </Grid>
@@ -63,11 +63,11 @@
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
                             <Image Source="{x:Static local:Sprites.Plus}" Width="14" Height="14" RenderOptions.BitmapScalingMode="NearestNeighbor" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="AddPlaceholder" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"
+                            <TextBlock x:Name="AddPlaceholder" FontFamily="{DynamicResource Task}" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"
                                        Foreground="{DynamicResource B.Muted}" IsHitTestVisible="False" TextTrimming="CharacterEllipsis">
                                 <Run Text="Add a task"/><Run Text="   try  #work  !!  @fri" Foreground="{DynamicResource B.Muted}" FontSize="12"/>
                             </TextBlock>
-                            <TextBox x:Name="AddInput" Grid.Column="1" Style="{StaticResource Field}" Margin="9,0,0,0" MaxLength="400"
+                            <TextBox x:Name="AddInput" FontFamily="{DynamicResource Task}" Grid.Column="1" Style="{StaticResource Field}" Margin="9,0,0,0" MaxLength="400"
                                      ToolTip="#tag adds a tag · ! !! !!! sets priority · @today @tomorrow @fri sets the due date"/>
                         </Grid>
                     </Border>
@@ -128,19 +128,19 @@
                         <WrapPanel x:Name="DetailTags">
                             <Border x:Name="TagInputBox" Background="{DynamicResource B.Surface}" Height="30" Width="120" Margin="0,0,6,6">
                                 <Grid Margin="10,0,6,0">
-                                    <TextBlock x:Name="TagPlaceholder" Text="+ Add tag" VerticalAlignment="Center" FontSize="12.5"
+                                    <TextBlock x:Name="TagPlaceholder" FontFamily="{DynamicResource Task}" Text="+ Add tag" VerticalAlignment="Center" FontSize="12.5"
                                                Foreground="{DynamicResource B.Muted}" IsHitTestVisible="False"/>
-                                    <TextBox x:Name="TagInput" Style="{StaticResource Field}" FontSize="12.5" MaxLength="24"/>
+                                    <TextBox x:Name="TagInput" FontFamily="{DynamicResource Task}" Style="{StaticResource Field}" FontSize="12.5" MaxLength="24"/>
                                 </Grid>
                             </Border>
                         </WrapPanel>
 
                         <TextBlock Text="Notes" Style="{StaticResource FieldLabel}"/>
                         <Grid>
-                            <TextBox x:Name="NotesBox" Style="{StaticResource Field}" Background="{DynamicResource B.Surface}" FontSize="13"
+                            <TextBox x:Name="NotesBox" FontFamily="{DynamicResource Task}" Style="{StaticResource Field}" Background="{DynamicResource B.Surface}" FontSize="13"
                                      AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96" MaxHeight="260" VerticalContentAlignment="Top"
                                      Padding="10,8" MaxLength="4000" VerticalScrollBarVisibility="Auto"/>
-                            <TextBlock x:Name="NotesPlaceholder" Text="Add details or notes…" Margin="12,9,0,0" FontSize="13"
+                            <TextBlock x:Name="NotesPlaceholder" FontFamily="{DynamicResource Task}" Text="Add details or notes…" Margin="12,9,0,0" FontSize="13"
                                        Foreground="{DynamicResource B.Muted}" IsHitTestVisible="False" VerticalAlignment="Top"/>
                         </Grid>
 

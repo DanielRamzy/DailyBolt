@@ -39,6 +39,7 @@ namespace Dailybolt
             clock.Margin = new Thickness(0, -14, 0, -14);
             clock.HorizontalAlignment = HorizontalAlignment.Center;
             mode.HorizontalAlignment = HorizontalAlignment.Center;
+            taskLine.SetResourceReference(TextBlock.FontFamilyProperty, "Task");
             taskLine.HorizontalAlignment = HorizontalAlignment.Center;
             taskLine.TextAlignment = TextAlignment.Center;
             keys.HorizontalAlignment = HorizontalAlignment.Center;
@@ -171,6 +172,7 @@ namespace Dailybolt
             K.Paint(box, Border.BackgroundProperty, on ? "Gold4" : "B.N0");
             g.Children.Add(box);
             var t = K.Body(text, 14, on ? "Gold5" : "White0");
+            t.SetResourceReference(TextBlock.FontFamilyProperty, "Task");
             t.TextWrapping = TextWrapping.NoWrap;
             t.TextTrimming = TextTrimming.CharacterEllipsis;
             t.VerticalAlignment = VerticalAlignment.Center;

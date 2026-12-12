@@ -59,6 +59,7 @@
     <Compile Include="SkyScene.cs" />
     <Resource Include="Fonts\Jersey10-Regular.ttf" />
     <Resource Include="Fonts\DotGothic16-Regular.ttf" />
+    <Resource Include="Fonts\DotGothic16-Heavy.ttf" />
     <Compile Include="Anim.cs" />
     <Compile Include="Alarm.cs" />
     <Compile Include="MiniMenu.cs" />

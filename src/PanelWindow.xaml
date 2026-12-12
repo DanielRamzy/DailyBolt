@@ -68,7 +68,7 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <StackPanel>
-                                    <TextBlock x:Name="TimerTask" FontSize="11.5" Foreground="{DynamicResource B.Muted}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="TimerTask" FontFamily="{DynamicResource Task}" FontSize="11.5" Foreground="{DynamicResource B.Muted}" TextTrimming="CharacterEllipsis"/>
                                     <TextBlock x:Name="TimerClock" FontFamily="{StaticResource Display}" FontSize="44" FontWeight="Normal" Foreground="{StaticResource Gold4}" Margin="0,-6,0,-4"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -146,9 +146,9 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <Image Source="{x:Static local:Sprites.Plus}" Width="14" Height="14" RenderOptions.BitmapScalingMode="NearestNeighbor" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="AddPlaceholder" Grid.Column="1" Margin="9,0,4,0" Text="What needs doing?" VerticalAlignment="Center"
+                                    <TextBlock x:Name="AddPlaceholder" FontFamily="{DynamicResource Task}" Grid.Column="1" Margin="9,0,4,0" Text="What needs doing?" VerticalAlignment="Center"
                                                Foreground="{DynamicResource B.Muted}" IsHitTestVisible="False" FontSize="13.5"/>
-                                    <TextBox x:Name="AddInput" Grid.Column="1" Margin="8,0,4,0" Style="{StaticResource Field}" MaxLength="300"/>
+                                    <TextBox x:Name="AddInput" FontFamily="{DynamicResource Task}" Grid.Column="1" Margin="8,0,4,0" Style="{StaticResource Field}" MaxLength="300"/>
                                     <Button x:Name="AddCommitBtn" Grid.Column="2" Style="{StaticResource IconButton}" Width="28" Height="28"
                                             Content="&#xE73E;" ToolTip="Add (Enter)"/>
                                 </Grid>

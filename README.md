@@ -7,7 +7,7 @@ A habit, task and notes app for Windows that plays like a small 16-bit RPG of yo
 ## Download and run
 
 1. Download **Dailybolt.exe** from the [latest release](https://github.com/DanielRamzy/DailyBolt/releases/latest).
-2. Run it. There's nothing to install: the whole app is one file of about 570 KB.
+2. Run it. There's nothing to install: the whole app is one file of about 640 KB.
 3. Windows may show **"Windows protected your PC"** because the app isn't code-signed. Click **More info**, then **Run anyway**.
 
 It needs Windows 10 or 11 (it runs on the .NET Framework 4.8 that comes with Windows). Your data stays on your PC, in `%APPDATA%\Dailybolt`.
@@ -210,4 +210,4 @@ Why it's built this way:
 
 The code is © 2026 DanielRamzy, all rights reserved: you may read it, but not reuse or redistribute it without permission.
 
-The two bundled fonts, Jersey 10 and DotGothic16, are under the SIL Open Font License 1.1. Their copyright notices and the licence are in [`src/Fonts/OFL.txt`](src/Fonts/OFL.txt).
+The bundled fonts, Jersey 10 and DotGothic16 (plus a heavier cut of it made for this app), are under the SIL Open Font License 1.1. Their copyright notices and the licence are in [`src/Fonts/OFL.txt`](src/Fonts/OFL.txt).

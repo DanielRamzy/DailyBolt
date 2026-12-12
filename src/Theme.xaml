@@ -11,6 +11,8 @@
          DotGothic16: 16-dot gothic for names and messages. Both OFL, embedded and cut to Latin. -->
     <FontFamily x:Key="Display">pack://application:,,,/Fonts/#Jersey 10</FontFamily>
     <FontFamily x:Key="Body">pack://application:,,,/Fonts/#DotGothic16</FontFamily>
+    <!-- The same letters with strokes twice as thick (tools/make_heavy_font.py): everything about a task. -->
+    <FontFamily x:Key="Task">pack://application:,,,/Fonts/#DotGothic16 Heavy</FontFamily>
 
     <SolidColorBrush x:Key="Gold6" Color="#FFFBD0"/>
     <SolidColorBrush x:Key="Gold5" Color="#FFE680"/>

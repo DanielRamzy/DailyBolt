@@ -328,6 +328,7 @@ namespace Dailybolt
 
             var text = new TextBlock { Text = item.Text, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(10, 2, 6, 0), TextDecorations = TextDecorations.Strikethrough };
             text.SetResourceReference(TextBlock.ForegroundProperty, "B.Muted");
+            text.SetResourceReference(TextBlock.FontFamilyProperty, "Task");
             if (item.Notes.Length > 0) text.ToolTip = item.Notes;
             Grid.SetColumn(text, 1);
             content.Children.Add(text);

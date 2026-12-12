@@ -77,9 +77,9 @@
                                     <ColumnDefinition/>
                                 </Grid.ColumnDefinitions>
                                 <Image Source="{x:Static local:Sprites.Plus}" Width="14" Height="14" RenderOptions.BitmapScalingMode="NearestNeighbor" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="AddPlaceholder" Grid.Column="1" Text="Add a quest and press Enter" Margin="10,0,0,0"
+                                <TextBlock x:Name="AddPlaceholder" FontFamily="{DynamicResource Task}" Grid.Column="1" Text="Add a quest and press Enter" Margin="10,0,0,0"
                                            VerticalAlignment="Center" Foreground="{DynamicResource B.Muted}" IsHitTestVisible="False"/>
-                                <TextBox x:Name="AddInput" Grid.Column="1" Style="{StaticResource Field}" Margin="9,0,0,0" MaxLength="300"/>
+                                <TextBox x:Name="AddInput" FontFamily="{DynamicResource Task}" Grid.Column="1" Style="{StaticResource Field}" Margin="9,0,0,0" MaxLength="300"/>
                             </Grid>
                         </local:PixelFrame>
                     </Grid>

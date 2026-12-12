@@ -1,10 +1,14 @@
-Dailybolt bundles two fonts, each under the SIL Open Font License, Version 1.1 (below):
+Dailybolt bundles these fonts, each under the SIL Open Font License, Version 1.1 (below):
 
 Jersey 10 (Jersey10-Regular.ttf)
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
 
 DotGothic16 (DotGothic16-Regular.ttf)
 Copyright 2020 The DotGothic16 Project Authors (https://github.com/fontworks-fonts/DotGothic16)
+
+DotGothic16 Heavy (DotGothic16-Heavy.ttf)
+A Modified Version of DotGothic16 with thicker strokes, made for Dailybolt
+(tools/make_heavy_font.py). Same copyright and licence as DotGothic16.
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
